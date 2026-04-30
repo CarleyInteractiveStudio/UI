@@ -1,0 +1,9 @@
+is fondo;
+is boton;
+
+ui(
+    fondo {
+        tamano full;
+        color #b12g12d34;
+    }
+)
