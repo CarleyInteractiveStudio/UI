@@ -1,5 +1,6 @@
 #include "runtime.hpp"
 #include <iostream>
+#include <fstream>
 #include <X11/Xutil.h>
 #include <cstring>
 
@@ -73,6 +74,42 @@ void Runtime::drawRect(int x, int y, int w, int h, uint32_t color, int radius) {
             if (!inCorner) {
                 setPixel(x + dx, y + dy, color);
             }
+        }
+    }
+}
+
+void Runtime::drawImage(int x, int y, int w, int h, const std::string& path) {
+    std::ifstream f(path, std::ios::binary);
+    if (!f) return;
+
+    unsigned char header[54];
+    f.read((char*)header, 54);
+
+    if (header[0] != 'B' || header[1] != 'M') return; // Solo BMP
+
+    int imgW = *(int*)&header[18];
+    int imgH = *(int*)&header[22];
+    int bpp = *(short*)&header[28];
+
+    if (bpp != 24) return; // Solo 24-bit por ahora
+
+    int rowSize = (imgW * 3 + 3) & ~3;
+    std::vector<unsigned char> data(rowSize * imgH);
+    f.read((char*)data.data(), data.size());
+
+    for (int dy = 0; dy < h; ++dy) {
+        for (int dx = 0; dx < w; ++dx) {
+            int srcX = dx * imgW / w;
+            int srcY = dy * imgH / h;
+
+            // BMP se guarda de abajo hacia arriba
+            int offset = (imgH - 1 - srcY) * rowSize + srcX * 3;
+            uint32_t b = data[offset];
+            uint32_t g = data[offset + 1];
+            uint32_t r = data[offset + 2];
+            uint32_t color = (r << 16) | (g << 8) | b;
+
+            setPixel(x + dx, y + dy, color);
         }
     }
 }

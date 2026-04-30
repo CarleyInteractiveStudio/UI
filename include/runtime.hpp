@@ -15,6 +15,7 @@ public:
     void setPixel(int x, int y, uint32_t color);
     void fill(uint32_t color);
     void drawRect(int x, int y, int w, int h, uint32_t color, int radius = 0);
+    void drawImage(int x, int y, int w, int h, const std::string& path);
     void drawChar(int x, int y, char c, uint32_t color);
     void drawString(int x, int y, const std::string& str, uint32_t color);
 
