@@ -52,6 +52,8 @@ Token Lexer::readNext() {
         }
         if (val == "is") return {TokenType::KEYWORD_IS, val, line};
         if (val == "ui") return {TokenType::KEYWORD_UI, val, line};
+        if (val == "isclicking") return {TokenType::IDENTIFIER, val, line};
+        if (val == "onhover") return {TokenType::IDENTIFIER, val, line};
 
         // Comprobar si es una dimension tipo 12x50 (aunque empieza por numero usualmente)
         // Pero si es algo como "full" es un VALUE

@@ -59,12 +59,41 @@ int main(int argc, char* argv[]) {
             Runtime rt(800, 600);
 
             for (const auto& obj : ast.ui_definitions) {
-                if (obj->name == "fondo") {
-                    uint32_t color = 0xFFFFFFFF;
-                    for (const auto& prop : obj->properties) {
-                        if (prop.name == "color") color = parseHexColor(prop.value);
+                // Asignar dimensiones por defecto o leerlas
+                obj->x = 0; obj->y = 0;
+                obj->w = 800; obj->h = 600; // Por defecto full si es fondo
+
+                for (const auto& prop : obj->properties) {
+                    if (prop.name == "tamano" && prop.value != "full") {
+                        size_t xPos = prop.value.find('x');
+                        if (xPos != std::string::npos) {
+                            obj->w = std::stoi(prop.value.substr(0, xPos));
+                            obj->h = std::stoi(prop.value.substr(xPos + 1));
+                        }
                     }
+                    if (prop.name == "posicion") {
+                        size_t xPos = prop.value.find('x');
+                        if (xPos != std::string::npos) {
+                            obj->x = std::stoi(prop.value.substr(0, xPos));
+                            obj->y = std::stoi(prop.value.substr(xPos + 1));
+                        }
+                    }
+                }
+
+                uint32_t color = 0xFFFFFFFF;
+                for (const auto& prop : obj->properties) {
+                    if (prop.name == "color") color = parseHexColor(prop.value);
+                }
+
+                if (obj->name == "fondo") {
                     rt.fill(color);
+                } else {
+                    // Dibujar rectangulo para otros objetos
+                    for (int dy = 0; dy < obj->h; ++dy) {
+                        for (int dx = 0; dx < obj->w; ++dx) {
+                            rt.setPixel(obj->x + dx, obj->y + dy, color);
+                        }
+                    }
                 }
             }
 

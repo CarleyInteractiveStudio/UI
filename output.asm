@@ -1,4 +1,7 @@
 ; Codigo generado por PCUI (Proyecto Carley de UI)
+; Para ensamblar: nasm -f elf64 output.asm -o output.o
+; Para linkear: ld output.o -o output
+
 section .text
 global _start
 
@@ -8,8 +11,7 @@ section .data
     prop_fondo_color db "#336699", 0
 
 _start:
-    ; Aqui es donde el runtime de PCUI tomaria el control
-    ; Por ahora, solo hacemos un exit exitoso en x86_64 Linux
+    ; Salida por defecto si no hay runtime linkeado
     mov rax, 60         ; syscall: exit
     mov rdi, 0          ; error_code: 0
     syscall

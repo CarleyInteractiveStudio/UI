@@ -13,7 +13,7 @@ Runtime::Runtime(int w, int h) : width(w), height(h) {
     window = XCreateSimpleWindow(display, RootWindow(display, screen), 10, 10, width, height, 1,
                                  BlackPixel(display, screen), WhitePixel(display, screen));
 
-    XSelectInput(display, window, ExposureMask | KeyPressMask);
+    XSelectInput(display, window, ExposureMask | KeyPressMask | ButtonPressMask | ButtonReleaseMask | PointerMotionMask);
     XMapWindow(display, window);
     gc = DefaultGC(display, screen);
 
@@ -50,11 +50,30 @@ void Runtime::run() {
     while (running) {
         while (XPending(display)) {
             XNextEvent(display, &event);
-            if (event.type == KeyPress) running = false;
+            if (event.type == KeyPress) {
+                // Podriamos salir con una tecla especifica
+                // running = false;
+            }
+            if (event.type == ButtonPress) {
+                mouse.pressed = true;
+                // Emitir evento de clic para que el main pueda manejarlo
+                // Por ahora, solo imprimimos, pero la estructura esta lista
+                std::cout << "DEBUG: Evento Click detectado en (" << event.xbutton.x << "," << event.xbutton.y << ")" << std::endl;
+            }
+            if (event.type == ButtonRelease) {
+                mouse.pressed = false;
+            }
+            if (event.type == MotionNotify) {
+                mouse.x = event.xmotion.x;
+                mouse.y = event.xmotion.y;
+            }
             if (event.type == Expose) update();
+
+            // Permitir cerrar la ventana
+            if (event.type == ClientMessage) {
+                 running = false;
+            }
         }
         update();
-        // Un pequeño sleep para no saturar la CPU en este prototipo
-        // usleep(16000); // ~60fps - omitido por simplicidad de dependencias
     }
 }

@@ -14,7 +14,14 @@ public:
     void setPixel(int x, int y, uint32_t color);
     void fill(uint32_t color);
 
+    struct MouseState {
+        int x, y;
+        bool pressed;
+    };
+    MouseState getMouseState() const { return mouse; }
+
 private:
+    MouseState mouse = {0, 0, false};
     Display* display;
     Window window;
     int screen;

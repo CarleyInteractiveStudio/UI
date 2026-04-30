@@ -16,6 +16,9 @@ struct UIObject {
     std::string name;
     std::vector<Property> properties;
     std::vector<std::shared_ptr<UIObject>> children;
+
+    // Cache de posicion y tamano para el runtime
+    int x = 0, y = 0, w = 0, h = 0;
 };
 
 struct ASTNode {
