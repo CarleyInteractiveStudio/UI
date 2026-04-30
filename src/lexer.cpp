@@ -82,6 +82,16 @@ Token Lexer::readNext() {
         return {TokenType::COLOR, val, line};
     }
 
+    if (c == '"') {
+        advance(); // "
+        std::string val;
+        while (peek() != '"' && peek() != '\0') {
+            val += advance();
+        }
+        if (peek() == '"') advance();
+        return {TokenType::STRING, val, line};
+    }
+
     advance();
     switch (c) {
         case '{': return {TokenType::LBRACE, "{", line};

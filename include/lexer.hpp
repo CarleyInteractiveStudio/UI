@@ -13,6 +13,7 @@ enum class TokenType {
     SEMICOLON,
     COLOR,
     DIMENSION, // e.g. 12x50
+    STRING,    // e.g. "Hola"
     VALUE, // e.g. full, or other strings
     END_OF_FILE,
     UNKNOWN

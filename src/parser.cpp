@@ -68,10 +68,11 @@ std::shared_ptr<UIObject> Parser::parseUIObject() {
     while (peek().type != TokenType::RBRACE && peek().type != TokenType::END_OF_FILE) {
         Token propName = expect(TokenType::IDENTIFIER, "Se esperaba nombre de propiedad");
 
-        // El valor puede ser un IDENTIFIER (como 'full'), un COLOR, una DIMENSION o un VALUE
+        // El valor puede ser un IDENTIFIER (como 'full'), un COLOR, una DIMENSION, un STRING o un VALUE
         Token val = advance();
         if (val.type != TokenType::IDENTIFIER && val.type != TokenType::COLOR &&
-            val.type != TokenType::DIMENSION && val.type != TokenType::VALUE) {
+            val.type != TokenType::DIMENSION && val.type != TokenType::VALUE &&
+            val.type != TokenType::STRING) {
             throw std::runtime_error("Valor de propiedad invalido en linea " + std::to_string(val.line));
         }
 

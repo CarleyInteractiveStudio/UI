@@ -4,6 +4,7 @@
 #include <X11/Xlib.h>
 #include <vector>
 #include <cstdint>
+#include <string>
 
 class Runtime {
 public:
@@ -13,6 +14,8 @@ public:
     void run();
     void setPixel(int x, int y, uint32_t color);
     void fill(uint32_t color);
+    void drawChar(int x, int y, char c, uint32_t color);
+    void drawString(int x, int y, const std::string& str, uint32_t color);
 
     struct MouseState {
         int x, y;

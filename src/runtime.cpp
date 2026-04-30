@@ -1,6 +1,7 @@
 #include "runtime.hpp"
 #include <iostream>
 #include <X11/Xutil.h>
+#include <cstring>
 
 Runtime::Runtime(int w, int h) : width(w), height(h) {
     display = XOpenDisplay(NULL);
@@ -34,12 +35,69 @@ void Runtime::fill(uint32_t color) {
     for (auto& p : buffer) p = color;
 }
 
+static unsigned char font8x8_basic[128][8];
+
+void initFont() {
+    static bool init = false;
+    if (init) return;
+    memset(font8x8_basic, 0, sizeof(font8x8_basic));
+
+    font8x8_basic['A'][0] = 0x18; font8x8_basic['A'][1] = 0x3C; font8x8_basic['A'][2] = 0x66; font8x8_basic['A'][3] = 0x7E;
+    font8x8_basic['A'][4] = 0x66; font8x8_basic['A'][5] = 0x66; font8x8_basic['A'][6] = 0x66;
+
+    font8x8_basic['H'][0] = 0x66; font8x8_basic['H'][1] = 0x66; font8x8_basic['H'][2] = 0x66; font8x8_basic['H'][3] = 0x7E;
+    font8x8_basic['H'][4] = 0x66; font8x8_basic['H'][5] = 0x66; font8x8_basic['H'][6] = 0x66;
+
+    font8x8_basic['O'][0] = 0x3C; font8x8_basic['O'][1] = 0x66; font8x8_basic['O'][2] = 0x66; font8x8_basic['O'][3] = 0x66;
+    font8x8_basic['O'][4] = 0x66; font8x8_basic['O'][5] = 0x66; font8x8_basic['O'][6] = 0x3C;
+
+    font8x8_basic['L'][0] = 0x60; font8x8_basic['L'][1] = 0x60; font8x8_basic['L'][2] = 0x60; font8x8_basic['L'][3] = 0x60;
+    font8x8_basic['L'][4] = 0x60; font8x8_basic['L'][5] = 0x60; font8x8_basic['L'][6] = 0x7E;
+
+    font8x8_basic['P'][0] = 0x7C; font8x8_basic['P'][1] = 0x66; font8x8_basic['P'][2] = 0x66; font8x8_basic['P'][3] = 0x7C;
+    font8x8_basic['P'][4] = 0x60; font8x8_basic['P'][5] = 0x60; font8x8_basic['P'][6] = 0x60;
+
+    font8x8_basic['C'][0] = 0x3C; font8x8_basic['C'][1] = 0x66; font8x8_basic['C'][2] = 0x60; font8x8_basic['C'][3] = 0x60;
+    font8x8_basic['C'][4] = 0x60; font8x8_basic['C'][5] = 0x66; font8x8_basic['C'][6] = 0x3C;
+
+    font8x8_basic['U'][0] = 0x66; font8x8_basic['U'][1] = 0x66; font8x8_basic['U'][2] = 0x66; font8x8_basic['U'][3] = 0x66;
+    font8x8_basic['U'][4] = 0x66; font8x8_basic['U'][5] = 0x66; font8x8_basic['U'][6] = 0x3C;
+
+    font8x8_basic['I'][0] = 0x3C; font8x8_basic['I'][1] = 0x18; font8x8_basic['I'][2] = 0x18; font8x8_basic['I'][3] = 0x18;
+    font8x8_basic['I'][4] = 0x18; font8x8_basic['I'][5] = 0x18; font8x8_basic['I'][6] = 0x3C;
+
+    font8x8_basic['!'][0] = 0x18; font8x8_basic['!'][1] = 0x18; font8x8_basic['!'][2] = 0x18; font8x8_basic['!'][3] = 0x18;
+    font8x8_basic['!'][6] = 0x18;
+
+    init = true;
+}
+
+void Runtime::drawChar(int x, int y, char c, uint32_t color) {
+    initFont();
+    if (c < 0 || c >= 128) return;
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
+            if (font8x8_basic[(int)c][i] & (1 << j)) {
+                setPixel(x + j, y + i, color);
+            }
+        }
+    }
+}
+
+void Runtime::drawString(int x, int y, const std::string& str, uint32_t color) {
+    int curX = x;
+    for (char c : str) {
+        drawChar(curX, y, toupper(c), color);
+        curX += 8;
+    }
+}
+
 void Runtime::update() {
     XImage* image = XCreateImage(display, DefaultVisual(display, screen), DefaultDepth(display, screen),
                                  ZPixmap, 0, (char*)buffer.data(), width, height, 32, 0);
     if (image) {
         XPutImage(display, window, gc, image, 0, 0, 0, 0, width, height);
-        image->data = NULL; // Evitar que XDestroyImage libere nuestro vector
+        image->data = NULL;
         XDestroyImage(image);
     }
 }
@@ -50,14 +108,9 @@ void Runtime::run() {
     while (running) {
         while (XPending(display)) {
             XNextEvent(display, &event);
-            if (event.type == KeyPress) {
-                // Podriamos salir con una tecla especifica
-                // running = false;
-            }
+            if (event.type == KeyPress) {}
             if (event.type == ButtonPress) {
                 mouse.pressed = true;
-                // Emitir evento de clic para que el main pueda manejarlo
-                // Por ahora, solo imprimimos, pero la estructura esta lista
                 std::cout << "DEBUG: Evento Click detectado en (" << event.xbutton.x << "," << event.xbutton.y << ")" << std::endl;
             }
             if (event.type == ButtonRelease) {
@@ -68,8 +121,6 @@ void Runtime::run() {
                 mouse.y = event.xmotion.y;
             }
             if (event.type == Expose) update();
-
-            // Permitir cerrar la ventana
             if (event.type == ClientMessage) {
                  running = false;
             }

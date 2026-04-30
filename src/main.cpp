@@ -81,8 +81,10 @@ int main(int argc, char* argv[]) {
                 }
 
                 uint32_t color = 0xFFFFFFFF;
+                std::string contenido = "";
                 for (const auto& prop : obj->properties) {
                     if (prop.name == "color") color = parseHexColor(prop.value);
+                    if (prop.name == "contenido") contenido = prop.value;
                 }
 
                 if (obj->name == "fondo") {
@@ -93,6 +95,10 @@ int main(int argc, char* argv[]) {
                         for (int dx = 0; dx < obj->w; ++dx) {
                             rt.setPixel(obj->x + dx, obj->y + dy, color);
                         }
+                    }
+                    // Dibujar texto si tiene contenido
+                    if (!contenido.empty()) {
+                        rt.drawString(obj->x + 5, obj->y + (obj->h / 2) - 4, contenido, 0xFFFFFFFF);
                     }
                 }
             }
