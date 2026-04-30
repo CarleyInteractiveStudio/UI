@@ -35,6 +35,48 @@ void Runtime::fill(uint32_t color) {
     for (auto& p : buffer) p = color;
 }
 
+void Runtime::drawRect(int x, int y, int w, int h, uint32_t color, int radius) {
+    if (radius <= 0) {
+        for (int dy = 0; dy < h; ++dy) {
+            for (int dx = 0; dx < w; ++dx) {
+                setPixel(x + dx, y + dy, color);
+            }
+        }
+        return;
+    }
+
+    // Dibujar rectangulo con bordes redondeados
+    for (int dy = 0; dy < h; ++dy) {
+        for (int dx = 0; dx < w; ++dx) {
+            bool inCorner = false;
+            // Esquina superior izquierda
+            if (dx < radius && dy < radius) {
+                if ((radius-dx)*(radius-dx) + (radius-dy)*(radius-dy) > radius*radius) inCorner = true;
+            }
+            // Esquina superior derecha
+            else if (dx >= w - radius && dy < radius) {
+                int dxx = dx - (w - radius - 1);
+                if ((radius-dxx)*(radius-dxx) + (radius-dy)*(radius-dy) > radius*radius) inCorner = true;
+            }
+            // Esquina inferior izquierda
+            else if (dx < radius && dy >= h - radius) {
+                int dyy = dy - (h - radius - 1);
+                if ((radius-dx)*(radius-dx) + (radius-dyy)*(radius-dyy) > radius*radius) inCorner = true;
+            }
+            // Esquina inferior derecha
+            else if (dx >= w - radius && dy >= h - radius) {
+                int dxx = dx - (w - radius - 1);
+                int dyy = dy - (h - radius - 1);
+                if ((radius-dxx)*(radius-dxx) + (radius-dyy)*(radius-dyy) > radius*radius) inCorner = true;
+            }
+
+            if (!inCorner) {
+                setPixel(x + dx, y + dy, color);
+            }
+        }
+    }
+}
+
 static unsigned char font8x8_basic[128][8];
 
 void initFont() {

@@ -1,0 +1,24 @@
+is fondo;
+is tarjeta;
+is boton_redondo;
+
+ui(
+    fondo {
+        tamano full;
+        color #eeeeee;
+    }
+    tarjeta {
+        posicion 50x50;
+        tamano 300x200;
+        color #ffffff;
+        redondeo 20;
+        contenido "Tarjeta PCUI";
+    }
+    boton_redondo {
+        posicion 100x280;
+        tamano 100x100;
+        color #ff4400;
+        redondeo 50;
+        contenido "Boton";
+    }
+)

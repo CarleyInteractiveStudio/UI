@@ -82,20 +82,18 @@ int main(int argc, char* argv[]) {
 
                 uint32_t color = 0xFFFFFFFF;
                 std::string contenido = "";
+                int redondeo = 0;
                 for (const auto& prop : obj->properties) {
                     if (prop.name == "color") color = parseHexColor(prop.value);
                     if (prop.name == "contenido") contenido = prop.value;
+                    if (prop.name == "redondeo") redondeo = std::stoi(prop.value);
                 }
 
                 if (obj->name == "fondo") {
                     rt.fill(color);
                 } else {
-                    // Dibujar rectangulo para otros objetos
-                    for (int dy = 0; dy < obj->h; ++dy) {
-                        for (int dx = 0; dx < obj->w; ++dx) {
-                            rt.setPixel(obj->x + dx, obj->y + dy, color);
-                        }
-                    }
+                    // Dibujar rectangulo para otros objetos (con redondeo si existe)
+                    rt.drawRect(obj->x, obj->y, obj->w, obj->h, color, redondeo);
                     // Dibujar texto si tiene contenido
                     if (!contenido.empty()) {
                         rt.drawString(obj->x + 5, obj->y + (obj->h / 2) - 4, contenido, 0xFFFFFFFF);
