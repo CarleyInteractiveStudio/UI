@@ -190,14 +190,42 @@ void Runtime::run() {
             if (event.type == KeyPress) {}
             if (event.type == ButtonPress) {
                 mouse.pressed = true;
+                if (objects) {
+                    for (auto it = objects->rbegin(); it != objects->rend(); ++it) {
+                        auto& obj = *it;
+                        if (event.xbutton.x >= obj->x && event.xbutton.x <= obj->x + obj->w &&
+                            event.xbutton.y >= obj->y && event.xbutton.y <= obj->y + obj->h) {
+
+                            bool isDraggable = false;
+                            for (auto& prop : obj->properties) {
+                                if (prop.name == "arrastrable" && prop.value == "si") {
+                                    isDraggable = true;
+                                    break;
+                                }
+                            }
+
+                            if (isDraggable) {
+                                draggedObject = obj;
+                                dragOffsetX = event.xbutton.x - obj->x;
+                                dragOffsetY = event.xbutton.y - obj->y;
+                                break;
+                            }
+                        }
+                    }
+                }
                 std::cout << "DEBUG: Evento Click detectado en (" << event.xbutton.x << "," << event.xbutton.y << ")" << std::endl;
             }
             if (event.type == ButtonRelease) {
                 mouse.pressed = false;
+                draggedObject = nullptr;
             }
             if (event.type == MotionNotify) {
                 mouse.x = event.xmotion.x;
                 mouse.y = event.xmotion.y;
+                if (draggedObject) {
+                    draggedObject->x = mouse.x - dragOffsetX;
+                    draggedObject->y = mouse.y - dragOffsetY;
+                }
             }
             if (event.type == Expose) update();
             if (event.type == ClientMessage) {

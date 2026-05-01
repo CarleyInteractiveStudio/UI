@@ -5,6 +5,8 @@
 #include <vector>
 #include <cstdint>
 #include <string>
+#include <memory>
+#include "parser.hpp"
 
 class Runtime {
 public:
@@ -25,8 +27,15 @@ public:
     };
     MouseState getMouseState() const { return mouse; }
 
+    // Permitir al runtime conocer los objetos para interactuar
+    void setObjects(std::vector<std::shared_ptr<UIObject>>* objs) { objects = objs; }
+
 private:
     MouseState mouse = {0, 0, false};
+    std::vector<std::shared_ptr<UIObject>>* objects = nullptr;
+    std::shared_ptr<UIObject> draggedObject = nullptr;
+    int dragOffsetX = 0, dragOffsetY = 0;
+
     Display* display;
     Window window;
     int screen;

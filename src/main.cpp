@@ -108,6 +108,7 @@ int main(int argc, char* argv[]) {
                 }
             }
 
+            rt.setObjects(&ast.ui_definitions);
             rt.run();
         }
 
