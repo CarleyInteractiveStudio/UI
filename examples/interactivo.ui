@@ -1,0 +1,15 @@
+is fondo;
+is boton_test;
+
+ui(
+    fondo {
+        tamano full;
+        color #222222;
+    }
+    boton_test {
+        posicion 100x100;
+        tamano 200x50;
+        color #ff5500;
+        isclicking mi_accion;
+    }
+)

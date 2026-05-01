@@ -1,0 +1,24 @@
+is background;
+is card;
+is round_button;
+
+ui(
+    background {
+        size full;
+        color #eeeeee;
+    }
+    card {
+        position 50x50;
+        size 300x200;
+        color #ffffff;
+        radius 20;
+        content "PCUI Card";
+    }
+    round_button {
+        position 100x280;
+        size 100x100;
+        color #ff4400;
+        radius 50;
+        content "Button";
+    }
+)

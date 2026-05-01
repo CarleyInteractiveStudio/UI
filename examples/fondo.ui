@@ -1,0 +1,8 @@
+is background;
+
+ui(
+    background {
+        size full;
+        color #336699;
+    }
+)

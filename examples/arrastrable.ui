@@ -1,0 +1,25 @@
+is background;
+is movable_window;
+is crazy_circle;
+
+ui(
+    background {
+        size full;
+        color #1e1e1e;
+    }
+    movable_window {
+        position 50x50;
+        size 200x150;
+        color #ffffff;
+        radius 10;
+        draggable yes;
+        content "Drag me!";
+    }
+    crazy_circle {
+        position 300x100;
+        size 80x80;
+        color #00ff88;
+        radius 40;
+        draggable yes;
+    }
+)

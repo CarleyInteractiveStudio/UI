@@ -1,0 +1,22 @@
+is background;
+is my_image;
+is photo_button;
+
+ui(
+    background {
+        size full;
+        color #121212;
+    }
+    my_image {
+        position 100x50;
+        size 200x200;
+        path "../examples/test.bmp";
+    }
+    photo_button {
+        position 100x270;
+        size 200x40;
+        color #ffffff;
+        radius 10;
+        content "View Image";
+    }
+)

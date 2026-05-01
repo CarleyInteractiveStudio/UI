@@ -1,0 +1,22 @@
+is background;
+is hello_label;
+is click_button;
+
+ui(
+    background {
+        size full;
+        color #1a1a1a;
+    }
+    hello_label {
+        position 50x50;
+        size 200x30;
+        color #1a1a1a;
+        content "Hello PCUI!";
+    }
+    click_button {
+        position 50x100;
+        size 150x40;
+        color #0077ff;
+        content "Click here";
+    }
+)
