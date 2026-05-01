@@ -1,8 +1,8 @@
-is fondo;
+is background;
 
 ui(
-    fondo {
-        tamano full;
+    background {
+        size full;
         color #336699;
     }
 )

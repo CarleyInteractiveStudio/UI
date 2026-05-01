@@ -64,14 +64,14 @@ int main(int argc, char* argv[]) {
                 obj->w = 800; obj->h = 600; // Por defecto full si es fondo
 
                 for (const auto& prop : obj->properties) {
-                    if (prop.name == "tamano" && prop.value != "full") {
+                    if ((prop.name == "size" || prop.name == "tamano") && prop.value != "full") {
                         size_t xPos = prop.value.find('x');
                         if (xPos != std::string::npos) {
                             obj->w = std::stoi(prop.value.substr(0, xPos));
                             obj->h = std::stoi(prop.value.substr(xPos + 1));
                         }
                     }
-                    if (prop.name == "posicion") {
+                    if (prop.name == "position" || prop.name == "posicion") {
                         size_t xPos = prop.value.find('x');
                         if (xPos != std::string::npos) {
                             obj->x = std::stoi(prop.value.substr(0, xPos));
@@ -86,13 +86,16 @@ int main(int argc, char* argv[]) {
                 int redondeo = 0;
                 for (const auto& prop : obj->properties) {
                     if (prop.name == "color") color = parseHexColor(prop.value);
-                    if (prop.name == "contenido") contenido = prop.value;
-                    if (prop.name == "ruta") ruta = prop.value;
-                    if (prop.name == "redondeo") redondeo = std::stoi(prop.value);
+                    if (prop.name == "content" || prop.name == "contenido") contenido = prop.value;
+                    if (prop.name == "path" || prop.name == "ruta") ruta = prop.value;
+                    if (prop.name == "radius" || prop.name == "redondeo") redondeo = std::stoi(prop.value);
                 }
 
-                if (obj->name == "fondo") {
+                if (obj->name == "background" || obj->name == "fondo") {
                     rt.fill(color);
+                } else if (obj->name == "menubar") {
+                    // Dibujar barra de menu superior
+                    rt.drawRect(0, 0, 800, 30, color, 0);
                 } else {
                     // Dibujar imagen si tiene ruta
                     if (!ruta.empty()) {

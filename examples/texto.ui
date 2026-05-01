@@ -1,22 +1,22 @@
-is fondo;
-is label_hola;
-is boton_click;
+is background;
+is hello_label;
+is click_button;
 
 ui(
-    fondo {
-        tamano full;
+    background {
+        size full;
         color #1a1a1a;
     }
-    label_hola {
-        posicion 50x50;
-        tamano 200x30;
+    hello_label {
+        position 50x50;
+        size 200x30;
         color #1a1a1a;
-        contenido "Hola PCUI!";
+        content "Hello PCUI!";
     }
-    boton_click {
-        posicion 50x100;
-        tamano 150x40;
+    click_button {
+        position 50x100;
+        size 150x40;
         color #0077ff;
-        contenido "Click aqui";
+        content "Click here";
     }
 )

@@ -1,25 +1,25 @@
-is fondo;
-is ventana_movil;
-is circulo_loco;
+is background;
+is movable_window;
+is crazy_circle;
 
 ui(
-    fondo {
-        tamano full;
+    background {
+        size full;
         color #1e1e1e;
     }
-    ventana_movil {
-        posicion 50x50;
-        tamano 200x150;
+    movable_window {
+        position 50x50;
+        size 200x150;
         color #ffffff;
-        redondeo 10;
-        arrastrable si;
-        contenido "Arrastrame!";
+        radius 10;
+        draggable yes;
+        content "Drag me!";
     }
-    circulo_loco {
-        posicion 300x100;
-        tamano 80x80;
+    crazy_circle {
+        position 300x100;
+        size 80x80;
         color #00ff88;
-        redondeo 40;
-        arrastrable si;
+        radius 40;
+        draggable yes;
     }
 )

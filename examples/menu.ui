@@ -1,0 +1,28 @@
+is background;
+is main_menu;
+is file_option;
+is edit_option;
+
+ui(
+    background {
+        size full;
+        color #f0f0f0;
+    }
+    main_menu {
+        size 800x30;
+        color #333333;
+        content "menubar";
+    }
+    file_option {
+        position 10x5;
+        size 60x20;
+        color #333333;
+        content "File";
+    }
+    edit_option {
+        position 80x5;
+        size 60x20;
+        color #333333;
+        content "Edit";
+    }
+)

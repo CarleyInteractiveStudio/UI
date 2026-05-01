@@ -1,22 +1,22 @@
-is fondo;
-is mi_imagen;
-is boton_foto;
+is background;
+is my_image;
+is photo_button;
 
 ui(
-    fondo {
-        tamano full;
+    background {
+        size full;
         color #121212;
     }
-    mi_imagen {
-        posicion 100x50;
-        tamano 200x200;
-        ruta "../examples/test.bmp";
+    my_image {
+        position 100x50;
+        size 200x200;
+        path "../examples/test.bmp";
     }
-    boton_foto {
-        posicion 100x270;
-        tamano 200x40;
+    photo_button {
+        position 100x270;
+        size 200x40;
         color #ffffff;
-        redondeo 10;
-        contenido "Ver Imagen";
+        radius 10;
+        content "View Image";
     }
 )

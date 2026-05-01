@@ -198,7 +198,7 @@ void Runtime::run() {
 
                             bool isDraggable = false;
                             for (auto& prop : obj->properties) {
-                                if (prop.name == "arrastrable" && prop.value == "si") {
+                                if ((prop.name == "draggable" || prop.name == "arrastrable") && (prop.value == "yes" || prop.value == "si")) {
                                     isDraggable = true;
                                     break;
                                 }
@@ -210,6 +210,9 @@ void Runtime::run() {
                                 dragOffsetY = event.xbutton.y - obj->y;
                                 break;
                             }
+
+                            // Feedback visual de clic (simple consola por ahora)
+                            std::cout << "ACTION: Clicked on " << obj->name << std::endl;
                         }
                     }
                 }
